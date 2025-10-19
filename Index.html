@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- For responsiveness on mobile screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Manage Stuff Better</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="Task.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- App header with title and tagline -->
+        <header class="header">
+            <h1>TaskFlow</h1>
+            <p>Organize your life, one task at a time</p> <!-- Might rewrite this tagline later -->
+        </header>
+
+        <!-- Dashboard stats: simple counters for now -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalTasks">0</div>
+                <div class="stat-label">Total Tasks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingTasks">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completionRate">0%</div>
+                <div class="stat-label">Completion Rate</div>
+            </div>
+        </section>
+
+        <!-- Main form and task section -->
+        <main class="main-content">
+
+            <!-- Task submission form -->
+            <form class="task-form" id="taskForm">
+                <div class="form-group">
+                    <!-- Task description input -->
+                    <div class="input-group">
+                        <label for="taskInput">Task Description</label>
+                        <input type="text" id="taskInput" placeholder="Enter your task..." required />
+                    </div>
+
+                    <!-- Priority dropdown -->
+                    <div class="input-group">
+                        <label for="prioritySelect">Priority</label>
+                        <select id="prioritySelect">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <!-- Might split buttons out later if more actions are added -->
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+
+            <!-- Task filtering options -->
+            <nav class="filters">
+                <!-- All types of filters; this could get messy later -->
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+                <button class="filter-btn" data-filter="medium">Medium Priority</button>
+                <button class="filter-btn" data-filter="low">Low Priority</button>
+            </nav>
+
+            <!-- Where tasks will show up -->
+            <section class="tasks-container" id="tasksContainer">
+
+                <!-- Empty state - might style this later -->
+                <div class="empty-state" id="emptyState">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task above to get started!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JS handles task logic (still in progress) -->
+    <script src="Task.js"></script>
+</body>
+</html>
